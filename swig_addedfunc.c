@@ -116,6 +116,14 @@ long double get_ld(double in)
   return result;
 }
 
+/* Set the starting epoch from an integer MJD, integer seconds into that day,
+   and fractional seconds.  This is built in long double here since SWIG maps
+   long double to double on the Python side. */
+void set_MJD_epoch(struct psrfits *pf, int imjd, int smjd, double offs)
+{
+  pf->hdr.MJD_epoch = (long double) imjd + ((long double) smjd + (long double) offs) / 86400.0L;
+}
+
 void set_float_value(float *array,int index, float value)
 {
   array[index]=value;
