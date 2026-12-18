@@ -58,7 +58,7 @@ _psrfits_utils_la_SOURCES = swig_addedfunc.c psrfits_utils_wrap.c write_psrfits.
 _psrfits_utils_la_CPPFLAGS = $(AX_SWIG_PYTHON_CPPFLAGS) $(AM_CPPFLAGS)
 _psrfits_utils_la_LDFLAGS = -module
 
-psrfits_utils_wrap.c : $(SWIG_FILES)
+psrfits_utils_wrap.c : $(SWIG_FILES) swig_addedfunc.h psrfits.h
 	$(SWIG) $(SWIG_PYTHON_OPT) -python $(SWIG_PYTHON_CFLAGS) $(DEFAULT_INCLUDES) -o $@ $<
 
 clean-local :
